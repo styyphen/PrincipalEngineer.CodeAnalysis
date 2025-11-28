@@ -1,0 +1,85 @@
+version: "3.9"
+
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.api
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__Default: Host=db;Port=5432;Database=pe_tool;Username=pe_user;Password=pe_pass
+      Redis__Connection: redis:6379
+      RabbitMQ__Host: rabbitmq
+      RabbitMQ__User: pe_user
+      RabbitMQ__Password: pe_pass
+    depends_on:
+      - db
+      - redis
+      - rabbitmq
+    ports:
+      - "8080:8080"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+
+  worker:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.worker
+    environment:
+      ConnectionStrings__Default: Host=db;Port=5432;Database=pe_tool;Username=pe_user;Password=pe_pass
+      Redis__Connection: redis:6379
+      RabbitMQ__Host: rabbitmq
+      RabbitMQ__User: pe_user
+      RabbitMQ__Password: pe_pass
+    depends_on:
+      - db
+      - redis
+      - rabbitmq
+
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: pe_user
+      POSTGRES_PASSWORD: pe_pass
+      POSTGRES_DB: pe_tool
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pe_user -d pe_tool"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7
+    command: ["redis-server", "--save", "60", "1", "--loglevel", "warning"]
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  rabbitmq:
+    image: rabbitmq:3.12-management
+    environment:
+      RABBITMQ_DEFAULT_USER: pe_user
+      RABBITMQ_DEFAULT_PASS: pe_pass
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  db_data: {}

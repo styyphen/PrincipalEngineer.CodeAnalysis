@@ -1,0 +1,28 @@
+FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS base
+WORKDIR /app
+EXPOSE 8080
+
+FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
+WORKDIR /src
+
+COPY PrincipalEngineer.CodeAnalysis.sln .
+COPY src/PrincipalEngineer.Analysis.API/PrincipalEngineer.Analysis.API.csproj src/PrincipalEngineer.Analysis.API/
+COPY src/PrincipalEngineer.Analysis.CLI/PrincipalEngineer.Analysis.CLI.csproj src/PrincipalEngineer.Analysis.CLI/
+COPY src/PrincipalEngineer.Analysis.Core/PrincipalEngineer.Analysis.Core.csproj src/PrincipalEngineer.Analysis.Core/
+COPY src/PrincipalEngineer.Analysis.Infrastructure/PrincipalEngineer.Analysis.Infrastructure.csproj src/PrincipalEngineer.Analysis.Infrastructure/
+COPY src/PrincipalEngineer.Analysis.Rules/PrincipalEngineer.Analysis.Rules.csproj src/PrincipalEngineer.Analysis.Rules/
+COPY src/PrincipalEngineer.Analysis.Shared/PrincipalEngineer.Analysis.Shared.csproj src/PrincipalEngineer.Analysis.Shared/
+COPY src/PrincipalEngineer.Analysis.Workers/PrincipalEngineer.Analysis.Workers.csproj src/PrincipalEngineer.Analysis.Workers/
+COPY tests/PrincipalEngineer.Analysis.UnitTests/PrincipalEngineer.Analysis.UnitTests.csproj tests/PrincipalEngineer.Analysis.UnitTests/
+COPY tests/PrincipalEngineer.Analysis.IntegrationTests/PrincipalEngineer.Analysis.IntegrationTests.csproj tests/PrincipalEngineer.Analysis.IntegrationTests/
+COPY tests/PrincipalEngineer.Analysis.PerformanceTests/PrincipalEngineer.Analysis.PerformanceTests.csproj tests/PrincipalEngineer.Analysis.PerformanceTests/
+
+RUN dotnet restore PrincipalEngineer.CodeAnalysis.sln
+
+COPY . .
+RUN dotnet publish src/PrincipalEngineer.Analysis.API/PrincipalEngineer.Analysis.API.csproj -c Release -o /app/publish /p:UseAppHost=false
+
+FROM base AS final
+WORKDIR /app
+COPY --from=build /app/publish .
+ENTRYPOINT ["dotnet", "PrincipalEngineer.Analysis.API.dll"]
