@@ -1,0 +1,53 @@
+# Build outputs
+bin/
+obj/
+out/
+artifacts/
+
+# User-specific files
+*.user
+*.userosscache
+*.suo
+*.sln.docstates
+
+# VS/VS Code
+.vs/
+.vscode/
+
+# Rider
+.idea/
+
+# Logs
+*.log
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Tools
+.env
+.toolstarget
+
+# Coverage
+coverage/
+TestResult.xml
+TestResults/
+*.coverage
+*.coveragexml
+
+# NuGet
+*.nupkg
+packages/
+project.lock.json
+project.assets.json
+
+# Docker artifacts
+**/*.pid
+**/docker-compose.override.yml
+
+# Generated
+launchSettings.json
+
+# Node (if added later)
+node_modules/
+*.tgz
