@@ -1,0 +1,78 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31912.275
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PrincipalEngineer.Analysis.API", "src/PrincipalEngineer.Analysis.API/PrincipalEngineer.Analysis.API.csproj", "{0A1B2C3D-1000-4000-9000-0000000000A1}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PrincipalEngineer.Analysis.CLI", "src/PrincipalEngineer.Analysis.CLI/PrincipalEngineer.Analysis.CLI.csproj", "{0A1B2C3D-1000-4000-9000-0000000000A2}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PrincipalEngineer.Analysis.Core", "src/PrincipalEngineer.Analysis.Core/PrincipalEngineer.Analysis.Core.csproj", "{0A1B2C3D-1000-4000-9000-0000000000A3}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PrincipalEngineer.Analysis.Infrastructure", "src/PrincipalEngineer.Analysis.Infrastructure/PrincipalEngineer.Analysis.Infrastructure.csproj", "{0A1B2C3D-1000-4000-9000-0000000000A4}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PrincipalEngineer.Analysis.Rules", "src/PrincipalEngineer.Analysis.Rules/PrincipalEngineer.Analysis.Rules.csproj", "{0A1B2C3D-1000-4000-9000-0000000000A5}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PrincipalEngineer.Analysis.Shared", "src/PrincipalEngineer.Analysis.Shared/PrincipalEngineer.Analysis.Shared.csproj", "{0A1B2C3D-1000-4000-9000-0000000000A6}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PrincipalEngineer.Analysis.Workers", "src/PrincipalEngineer.Analysis.Workers/PrincipalEngineer.Analysis.Workers.csproj", "{0A1B2C3D-1000-4000-9000-0000000000A7}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PrincipalEngineer.Analysis.UnitTests", "tests/PrincipalEngineer.Analysis.UnitTests/PrincipalEngineer.Analysis.UnitTests.csproj", "{0A1B2C3D-1000-4000-9000-0000000000B1}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PrincipalEngineer.Analysis.IntegrationTests", "tests/PrincipalEngineer.Analysis.IntegrationTests/PrincipalEngineer.Analysis.IntegrationTests.csproj", "{0A1B2C3D-1000-4000-9000-0000000000B2}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PrincipalEngineer.Analysis.PerformanceTests", "tests/PrincipalEngineer.Analysis.PerformanceTests/PrincipalEngineer.Analysis.PerformanceTests.csproj", "{0A1B2C3D-1000-4000-9000-0000000000B3}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{0A1B2C3D-1000-4000-9000-0000000000A1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0A1B2C3D-1000-4000-9000-0000000000A1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0A1B2C3D-1000-4000-9000-0000000000A1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0A1B2C3D-1000-4000-9000-0000000000A1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0A1B2C3D-1000-4000-9000-0000000000A2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0A1B2C3D-1000-4000-9000-0000000000A2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0A1B2C3D-1000-4000-9000-0000000000A2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0A1B2C3D-1000-4000-9000-0000000000A2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0A1B2C3D-1000-4000-9000-0000000000A3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0A1B2C3D-1000-4000-9000-0000000000A3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0A1B2C3D-1000-4000-9000-0000000000A3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0A1B2C3D-1000-4000-9000-0000000000A3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0A1B2C3D-1000-4000-9000-0000000000A4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0A1B2C3D-1000-4000-9000-0000000000A4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0A1B2C3D-1000-4000-9000-0000000000A4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0A1B2C3D-1000-4000-9000-0000000000A4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0A1B2C3D-1000-4000-9000-0000000000A5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0A1B2C3D-1000-4000-9000-0000000000A5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0A1B2C3D-1000-4000-9000-0000000000A5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0A1B2C3D-1000-4000-9000-0000000000A5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0A1B2C3D-1000-4000-9000-0000000000A6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0A1B2C3D-1000-4000-9000-0000000000A6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0A1B2C3D-1000-4000-9000-0000000000A6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0A1B2C3D-1000-4000-9000-0000000000A6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0A1B2C3D-1000-4000-9000-0000000000A7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0A1B2C3D-1000-4000-9000-0000000000A7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0A1B2C3D-1000-4000-9000-0000000000A7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0A1B2C3D-1000-4000-9000-0000000000A7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0A1B2C3D-1000-4000-9000-0000000000B1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0A1B2C3D-1000-4000-9000-0000000000B1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0A1B2C3D-1000-4000-9000-0000000000B1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0A1B2C3D-1000-4000-9000-0000000000B1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0A1B2C3D-1000-4000-9000-0000000000B2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0A1B2C3D-1000-4000-9000-0000000000B2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0A1B2C3D-1000-4000-9000-0000000000B2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0A1B2C3D-1000-4000-9000-0000000000B2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0A1B2C3D-1000-4000-9000-0000000000B3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0A1B2C3D-1000-4000-9000-0000000000B3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0A1B2C3D-1000-4000-9000-0000000000B3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0A1B2C3D-1000-4000-9000-0000000000B3}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {8F0C2F48-5B1C-4C43-9E2A-2E0F9B9F0FEE}
+	EndGlobalSection
+EndGlobal
