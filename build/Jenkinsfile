@@ -1,0 +1,38 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('Setup .NET (placeholder)') {
+            steps {
+                sh 'echo "Ensure .NET 8 SDK available on agent"'
+            }
+        }
+
+        stage('Restore') {
+            steps {
+                sh 'dotnet restore PrincipalEngineer.CodeAnalysis.sln'
+            }
+        }
+
+        stage('Build/Test') {
+            steps {
+                sh '''
+                  dotnet build PrincipalEngineer.CodeAnalysis.sln -c Release --no-restore
+                  dotnet test PrincipalEngineer.CodeAnalysis.sln -c Release --no-build
+                '''
+            }
+        }
+
+        stage('Analysis Gate (stub)') {
+            steps {
+                sh 'dotnet run --project src/PrincipalEngineer.Analysis.CLI/PrincipalEngineer.Analysis.CLI.csproj -- analyze . --fail-on-critical'
+            }
+        }
+    }
+}

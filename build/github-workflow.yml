@@ -1,0 +1,32 @@
+name: ci-principal-engineer-tool
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v3
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Restore
+        run: dotnet restore PrincipalEngineer.CodeAnalysis.sln
+
+      - name: Build
+        run: dotnet build PrincipalEngineer.CodeAnalysis.sln -c Release --no-restore
+
+      - name: Test
+        run: dotnet test PrincipalEngineer.CodeAnalysis.sln -c Release --no-build
+
+      - name: Analysis gate (stub)
+        run: |
+          dotnet run --project src/PrincipalEngineer.Analysis.CLI/PrincipalEngineer.Analysis.CLI.csproj -- analyze . --fail-on-critical
