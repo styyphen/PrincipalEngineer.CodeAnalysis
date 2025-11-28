@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\PrincipalEngineer.Analysis.Shared\PrincipalEngineer.Analysis.Shared.csproj" />
+    <ProjectReference Include="..\PrincipalEngineer.Analysis.Core\PrincipalEngineer.Analysis.Core.csproj" />
+  </ItemGroup>
+</Project>
