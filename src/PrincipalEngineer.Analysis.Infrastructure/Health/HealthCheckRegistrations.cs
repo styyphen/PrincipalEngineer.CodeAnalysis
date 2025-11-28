@@ -9,6 +9,7 @@ public static class HealthCheckRegistrations
     {
         builder.AddCheck<RedisHealthCheck>("redis");
         builder.AddCheck<RabbitMqHealthCheck>("rabbitmq");
+        builder.AddCheck<DatabaseHealthCheck>("database");
         return builder;
     }
 }

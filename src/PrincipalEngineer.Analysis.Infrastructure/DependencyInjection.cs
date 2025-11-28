@@ -20,6 +20,7 @@ public static class DependencyInjection
 
         services.Configure<RedisOptions>(configuration.GetSection(RedisOptions.SectionName));
         services.Configure<RabbitMqOptions>(configuration.GetSection(RabbitMqOptions.SectionName));
+        services.Configure<AuthOptions>(configuration.GetSection(AuthOptions.SectionName));
 
         services.AddSingleton<IRabbitMqConnectionFactory, RabbitMqConnectionFactory>();
 
