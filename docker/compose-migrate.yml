@@ -1,0 +1,35 @@
+version: "3.9"
+
+services:
+  migrate:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.api
+    command: ["dotnet", "PrincipalEngineer.Analysis.API.dll", "--migrate"]
+    env_file:
+      - ../.env
+    environment:
+      ConnectionStrings__Default: Host=${POSTGRES_HOST:-db};Port=5432;Database=${POSTGRES_DB:-pe_tool};Username=${POSTGRES_USER:-pe_user};Password=${POSTGRES_PASSWORD:-pe_pass}
+    depends_on:
+      - db
+
+  db:
+    image: postgres:15
+    env_file:
+      - ../.env
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-pe_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-pe_pass}
+      POSTGRES_DB: ${POSTGRES_DB:-pe_tool}
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  db_data: {}

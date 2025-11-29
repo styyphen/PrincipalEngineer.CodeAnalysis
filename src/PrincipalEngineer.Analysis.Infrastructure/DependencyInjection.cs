@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using PrincipalEngineer.Analysis.Infrastructure.Extensions;
 using PrincipalEngineer.Analysis.Infrastructure.Health;
 using PrincipalEngineer.Analysis.Infrastructure.Messaging;
 using PrincipalEngineer.Analysis.Infrastructure.Options;
@@ -23,9 +24,13 @@ public static class DependencyInjection
         services.Configure<AuthOptions>(configuration.GetSection(AuthOptions.SectionName));
 
         services.AddSingleton<IRabbitMqConnectionFactory, RabbitMqConnectionFactory>();
+        services.AddSingleton<IRedisConnectionFactory, RedisConnectionFactory>();
+        services.AddSingleton<IMessagePublisher, MessagePublisher>();
 
         services.AddHealthChecks()
             .AddInfrastructureHealthChecks();
+
+        services.AddDatabaseMigrator();
 
         return services;
     }
