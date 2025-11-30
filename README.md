@@ -1,6 +1,6 @@
 # Principal Engineer Code Analysis Tool
 
-A .NET 8.0 code analysis platform for architectural review and code quality assessment.
+A .NET 9.0 code analysis platform for architectural review and code quality assessment.
 
 ## Project Structure
 
@@ -15,7 +15,7 @@ A .NET 8.0 code analysis platform for architectural review and code quality asse
 ## Getting Started
 
 ### Prerequisites
-- .NET 8.0 SDK
+- .NET 9.0 SDK
 - Docker & Docker Compose
 
 ### Run with Docker
